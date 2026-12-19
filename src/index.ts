@@ -1,10 +1,16 @@
 import { serve } from '@hono/node-server';
 import { Hono } from 'hono';
+import { cors } from 'hono/cors';
+import { compress } from 'hono/compress';
 import baseRouter from './router/base.js';
 import userRouter from './router/user.js';
 import { gracefulShutdown } from './util/app.js';
 
 const app = new Hono();
+
+app.use('/*', cors());
+app.use(compress());
+
 app.route('/', baseRouter);
 app.route('/', userRouter);
 
