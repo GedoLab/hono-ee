@@ -1,0 +1,17 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: node@26-trixie-slim
+    env:
+      NPM_CONFIG_REGISTRY: https://registry.npmmirror.com
+    steps:
+      - uses: https://data.forgejo.org/actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: npm ci
+      - run: npm test
